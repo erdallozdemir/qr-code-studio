@@ -11,7 +11,7 @@ const en = {
   description: "Create, customize, and export QR codes in your browser.",
   language: "Language",
   toggleTheme: "Toggle color theme",
-  heading: "Create a QR code",
+  heading: "Create a QR Code",
   intro: "Choose what to share, style your code, and export it in seconds.",
   privacy: "Your data stays in this browser.",
   dismiss: "Dismiss notification",

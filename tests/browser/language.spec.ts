@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("switches language without reloading or changing QR content and design", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Create a QR code" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Create a QR Code", exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("button", { name: "EN", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Website URL").fill("https://example.org");
@@ -63,6 +63,6 @@ test("restores Turkish and dark mode on a narrow mobile viewport", async ({ page
 
   await page.getByRole("button", { name: "EN", exact: true }).click();
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Create a QR code" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Create a QR Code", exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
