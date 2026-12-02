@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { useId, type InputHTMLAttributes, type ReactNode } from "react";
+import { useId, type CSSProperties, type InputHTMLAttributes, type ReactNode } from "react";
 
 export function InputField({ label, multiline, hint, errorId, ...props }: InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -53,10 +53,12 @@ export function RangeField({ label, value, min, max, unit, step = 1, disabled, o
   disabled?: boolean; onChange: (value: number) => void;
 }) {
   const id = useId();
+  const progress = (value - min) / (max - min);
+  const style = { "--range-progress": progress } as CSSProperties;
   return (
     <div className="field range-field">
       <label className="range-label" htmlFor={id}>{label}<span aria-hidden="true">{value}{unit}</span></label>
-      <input id={id} type="range" value={value} min={min} max={max} step={step} disabled={disabled}
+      <input id={id} type="range" value={value} min={min} max={max} step={step} disabled={disabled} style={style}
         aria-valuetext={`${value}${unit}`} onChange={(event) => onChange(event.target.valueAsNumber)} />
     </div>
   );

@@ -15,7 +15,7 @@ const en = {
   intro: "Choose what to share, style your code, and export it in seconds.",
   privacy: "Your data stays in this browser.",
   dismiss: "Dismiss notification",
-  content: "QR content",
+  content: "QR Content",
   contentType: "Content type",
   types: { url: "Website", text: "Text", wifi: "Wi-Fi", email: "Email", phone: "Phone", sms: "SMS", whatsapp: "WhatsApp", vcard: "vCard" },
   websiteUrl: "Website URL",

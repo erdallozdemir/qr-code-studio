@@ -12,6 +12,8 @@
     --muted: #475569;
     --line: #d6e4f0;
     --control: #8294aa;
+    --range-track: #c9d7e6;
+    --range-disabled: #90a3bb;
     --accent: #1d4ed8;
     --accent-soft: #eaf2ff;
     --accent-pressed: #dbeafe;
@@ -41,6 +43,8 @@
       --muted: #94a3b8;
       --line: #243045;
       --control: #596e8a;
+      --range-track: #34445d;
+      --range-disabled: #627590;
       --accent: #93c5fd;
       --accent-soft: #182d50;
       --accent-pressed: #213b61;
@@ -73,6 +77,8 @@
     --muted: #94a3b8;
     --line: #243045;
     --control: #596e8a;
+    --range-track: #34445d;
+    --range-disabled: #627590;
     --accent: #93c5fd;
     --accent-soft: #182d50;
     --accent-pressed: #213b61;
@@ -97,7 +103,7 @@
     margin: 0;
     background: var(--page);
     color: var(--ink);
-    font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+    font-family: "Inter Variable", system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.55;
   }
@@ -112,7 +118,7 @@
   .studio-container { max-width: 73rem; width: calc(100% - 3rem); margin-inline: auto; }
   .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
   .header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .brand { display: flex; gap: 11px; align-items: center; font-weight: 800; letter-spacing: -.035em; }
+  .brand { display: flex; gap: 11px; align-items: center; font-weight: 700; letter-spacing: 0; }
   .brand-icon {
     display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 9px;
     background: var(--primary); color: var(--primary-ink);
@@ -148,8 +154,8 @@
   }
   .intro { padding-block: 37px 27px; }
   .intro h1 {
-    font-size: clamp(1.8rem, 4vw, 2.45rem); line-height: 1.15; font-weight: 800;
-    letter-spacing: -.02em; word-spacing: .02em; text-wrap: balance;
+    font-size: clamp(1.8rem, 4vw, 2.45rem); line-height: 1.15; font-weight: 700;
+    letter-spacing: 0; text-wrap: balance;
   }
   .intro p { margin-top: 9px; color: var(--muted); }
   .workspace { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: 22px; align-items: start; }
@@ -164,7 +170,7 @@
     display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px;
     color: var(--accent); background: var(--accent-soft);
   }
-  .panel h2 { font-size: 1rem; font-weight: 800; letter-spacing: -.025em; }
+  .panel h2 { font-size: 1rem; font-weight: 700; letter-spacing: 0; }
   .panel-body { padding: 17px 20px 20px; }
   .content-body, .design-body, .content-fields { display: grid; gap: 15px; }
   .field-label, .field > label, .field > span:first-child {
@@ -208,7 +214,7 @@
   .field select { appearance: none; padding-right: 33px; }
   .select-wrap svg { position: absolute; right: 11px; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--muted); }
   .check-field { display: flex; align-items: center; gap: 8px; font-size: .875rem; }
-  input[type="checkbox"], input[type="range"] { accent-color: var(--primary); }
+  input[type="checkbox"] { accent-color: var(--primary); }
   .color-field { display: flex; align-items: center; gap: 9px; padding: 5px 9px; }
   .color-field input { width: 28px; height: 27px; padding: 0; border: 0; background: transparent; }
   .color-field input::-webkit-color-swatch-wrapper { padding: 1px; }
@@ -220,8 +226,66 @@
   .range-grid { padding-block: 2px; }
   .range-label { display: flex; justify-content: space-between; gap: 8px; }
   .range-label span { color: var(--muted); }
-  .range-field input { width: 100%; height: 18px; }
-  .range-field:has(:disabled) { opacity: .6; }
+  .range-field input {
+    --range-fill: #3b82f6;
+    --range-thumb: var(--range-fill);
+    --range-thumb-ring: transparent;
+    --range-thumb-size: 14px;
+    --range-track-height: 4px;
+    appearance: none;
+    width: 100%; height: 18px; margin: 0; border-radius: 999px;
+    background: transparent;
+  }
+  .range-field input:enabled:hover {
+    --range-thumb: var(--focus);
+    --range-thumb-ring: var(--accent-soft);
+  }
+  .range-field input:enabled:active {
+    --range-thumb: var(--primary-pressed);
+    --range-thumb-ring: var(--accent-pressed);
+  }
+  .range-field input:focus { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .range-field input:disabled {
+    --range-fill: var(--range-disabled);
+    cursor: not-allowed;
+  }
+  .range-field:has(input:disabled) .range-label { color: var(--muted); }
+  .range-field input::-webkit-slider-runnable-track {
+    --fill-end: calc(var(--range-thumb-size) / 2 + (100% - var(--range-thumb-size)) * var(--range-progress));
+    height: var(--range-track-height); border-radius: 999px;
+    background: linear-gradient(to right, var(--range-fill) var(--fill-end), var(--range-track) var(--fill-end));
+  }
+  .range-field input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--range-thumb-size); height: var(--range-thumb-size);
+    margin-top: calc((var(--range-track-height) - var(--range-thumb-size)) / 2);
+    border: 0; border-radius: 50%; background: var(--range-thumb);
+    box-shadow: 0 0 0 3px var(--range-thumb-ring);
+  }
+  .range-field input::-moz-range-track {
+    height: var(--range-track-height); border-radius: 999px; background: var(--range-track);
+  }
+  .range-field input::-moz-range-progress {
+    height: var(--range-track-height); border-radius: 999px; background: var(--range-fill);
+  }
+  .range-field input::-moz-range-thumb {
+    width: var(--range-thumb-size); height: var(--range-thumb-size);
+    border: 0; border-radius: 50%; background: var(--range-thumb);
+    box-shadow: 0 0 0 3px var(--range-thumb-ring);
+  }
+  @media (forced-colors: active) {
+    .range-field input {
+      forced-color-adjust: none;
+      --range-track: GrayText;
+      --range-disabled: GrayText;
+      --range-fill: Highlight;
+      --focus: Highlight;
+    }
+    .range-field input:enabled:hover, .range-field input:enabled:active {
+      --range-thumb: Highlight;
+      --range-thumb-ring: CanvasText;
+    }
+  }
   .logo-settings { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
   .logo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .logo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .8125rem; }
@@ -282,6 +346,9 @@
     .preview-panel { position: static; }
     .preview-stage { min-height: 280px; }
     .panel-header, .panel-body, .preview-body, .export-body { padding-inline: 14px; }
+  }
+  @media (min-width: 361px) and (max-width: 420px) {
+    .type-option { padding-inline: 1px; }
   }
   @media (max-width: 360px) {
     .brand { gap: 7px; font-size: .875rem; }

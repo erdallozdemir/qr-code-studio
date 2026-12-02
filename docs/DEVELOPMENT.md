@@ -31,7 +31,7 @@ Playwright starts a local development server on port 3100. To use an existing Mi
 npm run build
 ```
 
-Serve the generated `out/` directory at the site root. The app uses the Next.js App Router with static export. Plus Jakarta Sans is bundled locally through Fontsource.
+Serve the generated `out/` directory at the site root. The app uses the Next.js App Router with static export. Inter is bundled locally through Fontsource.
 
 The Next.js development and build tools have optional telemetry. Set `NEXT_TELEMETRY_DISABLED=1` in your environment to disable it for those commands.
 

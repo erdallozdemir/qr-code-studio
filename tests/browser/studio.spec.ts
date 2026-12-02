@@ -158,6 +158,39 @@ test("keeps a dense QR legible at a small design size and large margin", async (
   expect(decodePng(await download(page, "PNG")).content).toBe(text);
 });
 
+test("keeps range styling in sync with keyboard input, dragging and logo availability", async ({ page }) => {
+  await page.goto("/");
+  const size = page.getByRole("slider", { name: "QR size" });
+  const margin = page.getByRole("slider", { name: "Margin" });
+  const logoSize = page.getByRole("slider", { name: "Logo size" });
+
+  await expect(logoSize).toBeDisabled();
+  await size.press("ArrowRight");
+  await expect(size).toHaveValue("416");
+  await expect(size).toHaveAttribute("aria-valuetext", "416 px");
+  await expect(size).toHaveCSS("--range-progress", "0.3125");
+  await expect(size).toHaveCSS("outline-style", "solid");
+
+  await margin.press("Home");
+  await expect(margin).toHaveValue("0");
+  const track = (await margin.boundingBox())!;
+  const y = track.y + track.height / 2;
+  await page.mouse.move(track.x + 7, y);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width - 7, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(margin).toHaveValue("30");
+  await expect(margin).toHaveCSS("--range-progress", "1");
+
+  const logo = PNG.sync.write(new PNG({ width: 16, height: 16 }));
+  await page.getByLabel("Center logo", { exact: true }).setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: logo });
+  await expect(logoSize).toBeEnabled();
+  await logoSize.press("End");
+  await expect(logoSize).toHaveAttribute("aria-valuetext", "35%");
+  await page.getByRole("button", { name: "Remove logo" }).click();
+  await expect(logoSize).toBeDisabled();
+});
+
 test("keeps private inputs local and releases preview and export object URLs", async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const unexpectedRequests: string[] = [];

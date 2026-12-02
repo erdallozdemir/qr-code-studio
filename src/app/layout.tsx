@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/inter";
 import { defaultLocale, messages } from "../lib/i18n";
 import "./globals.css";
 
