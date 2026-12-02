@@ -110,6 +110,12 @@ test("passes every UTF-8 byte to the styling library's Byte mode", () => {
   assert.equal(new TextDecoder().decode(Uint8Array.from(data!, (byte) => byte.charCodeAt(0))), original);
 });
 
+test("warns that circular finder patterns can reduce scanner compatibility", () => {
+  assert.deepEqual(scanWarnings({ ...defaultStyle, corners: "dot" }, false), ["finder"]);
+  assert.deepEqual(scanWarnings({ ...defaultStyle, cornerDots: "dot" }, false), ["finder"]);
+  assert.deepEqual(scanWarnings({ ...defaultStyle, corners: "dot", cornerDots: "dot" }, false), ["finder"]);
+});
+
 test("falls back to English for missing or unsupported language preferences", () => {
   assert.equal(defaultLocale, "en");
   assert.equal(resolveLocale(null), "en");

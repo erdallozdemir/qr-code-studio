@@ -76,5 +76,6 @@ export function scanWarnings(style: QrStyle, hasLogo: boolean) {
   if (hasLogo && (style.correction !== "H" || style.logoSize > 24)) {
     warnings.push("logo");
   }
+  if (style.corners === "dot" || style.cornerDots === "dot") warnings.push("finder");
   return warnings;
 }

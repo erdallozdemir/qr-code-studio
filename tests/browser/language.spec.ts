@@ -66,3 +66,32 @@ test("restores Turkish and dark mode on a narrow mobile viewport", async ({ page
   await expect(page.getByRole("heading", { name: "Create a QR Code", exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("keeps content buttons and export controls in view at 200 percent text size", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto("/");
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+
+  for (const locale of ["EN", "TR"]) {
+    await page.getByRole("button", { name: locale, exact: true }).click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    expect(await page.locator(".type-option span, .format-option, .export-actions button").evaluateAll(
+      (elements) => elements.every((element) => {
+        const { left, right } = element.getBoundingClientRect();
+        const { left: containerLeft, right: containerRight } = element.parentElement!.getBoundingClientRect();
+        return left >= containerLeft && right <= containerRight && element.scrollWidth <= element.clientWidth + 1;
+      }),
+    )).toBe(true);
+    expect(await page.locator(".export-body select").evaluate((select) => {
+      if (!(select instanceof HTMLSelectElement)) return false;
+      const label = document.createElement("span");
+      const style = getComputedStyle(select);
+      label.style.cssText = `position: absolute; white-space: nowrap; font: ${style.font};`;
+      label.textContent = select.selectedOptions[0].text;
+      select.parentElement!.append(label);
+      const textWidth = label.getBoundingClientRect().width;
+      label.remove();
+      return textWidth <= select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    })).toBe(true);
+  }
+});

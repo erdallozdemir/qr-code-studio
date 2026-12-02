@@ -93,6 +93,7 @@ const en = {
     contrast: "Use a dark QR color on a light background for better scanning.",
     margin: "A narrow quiet zone can make the code harder to scan. Try a margin of 14% or more.",
     logo: "For logos, use High error correction and keep the logo at 24% or less.",
+    finder: "Some scanners may struggle with circular corners or corner dots. Test the code or use square shapes.",
   },
   validation: {
     unsupportedCharacters: "Remove unsupported control characters or incomplete Unicode characters.",
@@ -204,6 +205,7 @@ const tr: Messages = {
     contrast: "Daha kolay tarama için açık renkli zemin üzerinde koyu renkli bir QR kod kullanın.",
     margin: "Dar kenar boşluğu taramayı zorlaştırabilir. En az %14 kenar boşluğu bırakmayı deneyin.",
     logo: "Logo kullanırken hata düzeltme seviyesini Yüksek (H) seçin ve logo boyutunu %24’ü aşmayacak şekilde ayarlayın.",
+    finder: "Dairesel köşeleri veya köşe noktalarını bazı okuyucular tarayamayabilir. Kodu test edin veya kare şekilleri seçin.",
   },
   validation: {
     unsupportedCharacters: "Desteklenmeyen kontrol karakterlerini veya eksik Unicode karakterlerini kaldırın.",

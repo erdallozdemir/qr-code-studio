@@ -134,12 +134,12 @@
   }
   .header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
   .language-switch {
-    display: flex; align-items: center; gap: 2px; height: 38px; padding: 3px;
+    display: flex; align-items: center; gap: 2px; min-height: 38px; padding: 3px;
     border: 1px solid var(--control); border-radius: 8px; color: var(--muted);
   }
   .language-switch svg { margin-inline: 4px 2px; flex: none; }
   .language-switch button {
-    display: grid; place-items: center; min-width: 28px; height: 30px; border-radius: 5px;
+    display: grid; place-items: center; min-width: max(28px, 1.375rem); min-height: 30px; border-radius: 5px;
     font-size: .8125rem; font-weight: 700;
   }
   .language-switch button:hover,
@@ -162,7 +162,7 @@
   .editor { display: grid; gap: 18px; min-width: 0; }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); min-width: 0; }
   .panel-header {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     padding: 14px 20px; border-bottom: 1px solid var(--line);
   }
   .panel-title { display: flex; align-items: center; gap: 10px; }
@@ -179,7 +179,7 @@
   legend.field-label { margin-bottom: 8px; }
   .type-grid, .format-grid, .field-grid { display: grid; gap: 8px; }
   .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .format-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .format-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.5rem), 1fr)); }
   .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .type-option, .format-option {
     cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
@@ -188,6 +188,7 @@
     color: var(--muted); font-size: .875rem; font-weight: 720;
   }
   .type-option svg { flex: none; }
+  .type-option > span { overflow-wrap: anywhere; }
   .type-option.selected, .format-option.selected {
     color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border);
   }
@@ -307,7 +308,7 @@
   .preview-empty { display: grid; justify-items: center; gap: 9px; max-width: 28ch; color: var(--muted); text-align: center; }
   .preview-meta { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-top: 11px; color: var(--muted); font-size: .8125rem; }
   .preview-meta strong { margin-left: 4px; color: var(--ink); }
-  .export-body { display: grid; gap: 12px; padding: 15px 20px 20px; border-top: 1px solid var(--line); }
+  .export-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 15px 20px 20px; border-top: 1px solid var(--line); }
   .format-option { min-height: 38px; }
   .export-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; }
   .button {
@@ -315,7 +316,7 @@
     padding: 8px 12px; border: 1px solid transparent; border-radius: 8px; font-size: .875rem; font-weight: 750;
   }
   .primary { background: var(--primary); color: var(--primary-ink); }
-  .export-actions .primary { flex: 1; min-width: 10rem; }
+  .export-actions .primary { flex: 1; min-width: min(100%, 10rem); }
   .primary:enabled:hover { background: var(--primary-hover); }
   .primary:enabled:active { background: var(--primary-pressed); }
   .secondary { color: var(--ink); background: var(--surface); border-color: var(--control); }
@@ -339,10 +340,10 @@
     .workspace { gap: 15px; }
   }
   @media (max-width: 720px) {
-    .studio-container { width: calc(100% - 2rem); }
+    .studio-container { width: calc(100% - min(2rem, 32px)); }
     .header-inner { min-height: 60px; }
     .intro { padding-block: 28px 21px; }
-    .workspace { grid-template-columns: 1fr; }
+    .workspace { grid-template-columns: minmax(0, 1fr); }
     .preview-panel { position: static; }
     .preview-stage { min-height: 280px; }
     .panel-header, .panel-body, .preview-body, .export-body { padding-inline: 14px; }
@@ -354,9 +355,10 @@
     .brand { gap: 7px; font-size: .875rem; }
     .brand-icon { width: 32px; height: 32px; }
     .header-actions { gap: 5px; }
-    .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .type-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
     .type-option { flex-direction: row; }
     .field-grid, .logo-settings { grid-template-columns: 1fr; }
+    .field select { padding-right: 29px; }
     .site-footer { flex-direction: column; }
   }
 }
