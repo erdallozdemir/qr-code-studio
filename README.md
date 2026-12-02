@@ -1,5 +1,7 @@
 # QR Code Studio
 
+**[Live Demo](https://qr-code-studio-erdallozdemir.vercel.app/)**
+
 QR Code Studio is a free, privacy-focused editor for creating and exporting static QR codes in your browser.
 
 ## Features
