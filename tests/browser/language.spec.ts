@@ -1,0 +1,68 @@
+import { expect, test } from "@playwright/test";
+
+test("switches language without reloading or changing QR content and design", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Create a QR code" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("button", { name: "EN", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Website URL").fill("https://example.org");
+  await page.getByLabel("Dot shape", { exact: true }).selectOption("rounded");
+  await page.getByRole("slider", { name: "Margin" }).fill("8");
+  await page.getByLabel("Export resolution").selectOption("512");
+  await page.getByRole("group", { name: "File format" }).getByText("SVG").click();
+  const englishPreview = page.getByRole("img", { name: "Generated QR code" });
+  await expect(englishPreview).toBeVisible();
+  const previewUrl = await englishPreview.getAttribute("src");
+  let navigations = 0;
+  page.on("framenavigated", (frame) => { if (frame === page.mainFrame()) navigations++; });
+  await page.getByRole("button", { name: "TR", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "QR kod oluştur" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await expect(page.getByRole("button", { name: "TR", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Web sitesi adresi")).toHaveValue("https://example.org");
+  await expect(page.getByLabel("Nokta şekli", { exact: true })).toHaveValue("rounded");
+  await expect(page.getByRole("slider", { name: "Kenar boşluğu" })).toHaveValue("8");
+  await expect(page.getByLabel("Dışa aktarma çözünürlüğü")).toHaveValue("512");
+  await expect(page.getByRole("radio", { name: "SVG" })).toBeChecked();
+  await expect(page.getByRole("img", { name: "Oluşturulan QR kod" })).toHaveAttribute("src", previewUrl!);
+  await expect(page.getByText(/Dar kenar boşluğu/)).toBeVisible();
+  expect(navigations).toBe(0);
+
+  await page.getByLabel("Web sitesi adresi").fill("invalid");
+  await expect(page.getByText("Geçerli bir HTTP veya HTTPS bağlantısı girin.")).toBeVisible();
+  await page.getByLabel("Merkez logosu").setInputFiles({
+    name: "invalid.png", mimeType: "image/png", buffer: Buffer.from("invalid"),
+  });
+  await expect(page.getByText("Geçerli bir PNG, JPEG veya WebP görseli seçin.")).toBeVisible();
+  await page.getByRole("button", { name: "Sıfırla" }).click();
+  await expect(page.getByText("Varsayılan tasarım ayarlarına dönüldü.")).toBeVisible();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByText("Design reset to defaults.")).toBeVisible();
+  await expect(page.getByText("Enter a valid HTTP or HTTPS link.")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("restores Turkish and dark mode on a narrow mobile viewport", async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "TR", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Renk temasını değiştir" }).click();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "QR kod oluştur" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "TR", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("group", { name: "Dil" })).toBeInViewport();
+  await expect(header.getByRole("button", { name: "Renk temasını değiştir" })).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect(page.getByRole("img", { name: "Oluşturulan QR kod" })).toBeVisible();
+  await page.screenshot({ path: info.outputPath("mobile-tr.png"), fullPage: true });
+
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Create a QR code" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
