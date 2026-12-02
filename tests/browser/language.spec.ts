@@ -67,6 +67,17 @@ test("restores Turkish and dark mode on a narrow mobile viewport", async ({ page
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
+test("keeps the WhatsApp label on one line on mobile and tablet", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const label = page.locator(".type-option:has(input[value=whatsapp]) span");
+  for (const width of [361, 375, 390, 768]) {
+    await page.setViewportSize({ width, height: 850 });
+    expect(await label.evaluate((element) => element.getBoundingClientRect().height
+      <= parseFloat(getComputedStyle(element).lineHeight) + 1)).toBe(true);
+  }
+});
+
 test("keeps content buttons and export controls in view at 200 percent text size", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto("/");

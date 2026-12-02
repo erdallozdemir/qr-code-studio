@@ -336,7 +336,8 @@
   .notification .icon-button { width: 29px; height: 29px; margin-left: 4px; }
 
   @media (max-width: 900px) {
-    .type-option { flex-direction: column; }
+    .type-grid { grid-template-columns: repeat(auto-fit, minmax(max(22%, min(100%, 4.6875rem)), 1fr)); }
+    .type-option { flex-direction: column; padding-inline: 0; }
     .workspace { gap: 15px; }
   }
   @media (max-width: 720px) {
@@ -349,14 +350,14 @@
     .panel-header, .panel-body, .preview-body, .export-body { padding-inline: 14px; }
   }
   @media (min-width: 361px) and (max-width: 420px) {
-    .type-option { padding-inline: 1px; }
+    .type-grid { column-gap: 4px; }
   }
   @media (max-width: 360px) {
     .brand { gap: 7px; font-size: .875rem; }
     .brand-icon { width: 32px; height: 32px; }
     .header-actions { gap: 5px; }
     .type-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
-    .type-option { flex-direction: row; }
+    .type-option { flex-direction: row; padding-inline: 5px; }
     .field-grid, .logo-settings { grid-template-columns: 1fr; }
     .field select { padding-right: 29px; }
     .site-footer { flex-direction: column; }
