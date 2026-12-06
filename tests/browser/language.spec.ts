@@ -81,7 +81,9 @@ test("keeps the WhatsApp label on one line on mobile and tablet", async ({ page 
 test("keeps content buttons and export controls in view at 200 percent text size", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto("/");
-  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  // The production CSP blocks injected <style> tags, so set the root size through the CSSOM instead.
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  await expect(page.locator("html")).toHaveCSS("font-size", "32px");
 
   for (const locale of ["EN", "TR"]) {
     await page.getByRole("button", { name: locale, exact: true }).click();
