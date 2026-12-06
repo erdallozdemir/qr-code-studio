@@ -4,7 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-Proposed as 1.0.0. See [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md) for the draft release notes.
+## [1.0.0] - 2026-12-07
+
+First stable release. See the [release notes](docs/releases/v1.0.0.md).
 
 ### Added
 
@@ -22,6 +24,10 @@ Proposed as 1.0.0. See [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md) for th
 - `vercel.json` now deploys the static `out/` directory produced by `npm run build`.
 - README rewritten with a technology overview, script reference, CI badge, and security summary.
 
+### Fixed
+
+- The WhatsApp content type label no longer wraps at 375 px where text renders slightly wider, such as Chromium on Linux.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
@@ -34,5 +40,6 @@ Proposed as 1.0.0. See [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md) for th
 - Logo checks for file signature, size, and dimensions; Wi-Fi escaping; and byte-based vCard line folding.
 - Unit tests and Playwright tests that decode exported QR codes with jsQR.
 
-[Unreleased]: https://github.com/erdallozdemir/qr-code-studio/compare/fff1948...HEAD
+[Unreleased]: https://github.com/erdallozdemir/qr-code-studio/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/erdallozdemir/qr-code-studio/compare/fff1948...v1.0.0
 [0.1.0]: https://github.com/erdallozdemir/qr-code-studio/commits/fff1948
