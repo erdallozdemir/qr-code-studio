@@ -82,10 +82,10 @@ test("decodes the initial QR and exercises URL validation, eight content forms, 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
-test("exports a styled Unicode QR with an embedded logo at the chosen resolution", async ({ page }) => {
+test("exports a styled Unicode QR with an embedded logo at the chosen resolution", async ({ page, baseURL }) => {
   const offOrigin: string[] = [];
   page.on("request", (request) => {
-    if (/^https?:/i.test(request.url()) && new URL(request.url()).origin !== "http://localhost:3100") {
+    if (/^https?:/i.test(request.url()) && new URL(request.url()).origin !== new URL(baseURL!).origin) {
       offOrigin.push(request.url());
     }
   });
