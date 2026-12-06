@@ -338,6 +338,8 @@
   @media (max-width: 900px) {
     .type-grid { grid-template-columns: repeat(auto-fit, minmax(max(22%, min(100%, 4.6875rem)), 1fr)); }
     .type-option { flex-direction: column; padding-inline: 0; }
+    /* Lets centered labels such as "WhatsApp" use the button edges where text renders wider (Linux, Android). */
+    .type-option > span { margin-inline: -3px; }
     .workspace { gap: 15px; }
   }
   @media (max-width: 720px) {
